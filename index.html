@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probalo en tu casa · Calm</title>
+<meta name="description" content="Mirá en tu casa, en tamaño real, los sillones y camas de Calm con la cámara del celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#f5a203;--ink:#1d1d1b;--mut:#6b675f;--bg:#f6f3ee;--card:#fff;--line:#e6e1d8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#fff;border-bottom:1px solid var(--line)}
+header svg{width:74px;height:25px;color:var(--acc)}
+header span{color:var(--mut);font-size:14px;border-left:1px solid var(--line);padding-left:12px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
+.stage{position:relative;min-height:56vh;background:radial-gradient(120% 90% at 50% 30%,#fff 0,#efe9df 70%)}
+model-viewer{width:100%;height:100%;--poster-color:transparent;--progress-bar-color:var(--acc)}
+.arb{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:600 17px Outfit,sans-serif;padding:15px 26px;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
+.arb svg{width:22px;height:22px}
+.hint{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:13px;color:var(--mut);pointer-events:none}
+aside{background:#fff;border-left:1px solid var(--line);padding:22px;overflow:auto}
+h1{font:700 30px/1.1 Outfit,sans-serif;margin:0 0 6px}
+.kind{color:var(--mut);margin:0 0 4px}
+.dims{font-size:14px;color:var(--mut);margin:0 0 18px}
+h2{font:600 15px Outfit,sans-serif;margin:18px 0 10px}
+h2 b{font-weight:500;color:var(--mut)}
+.prods{display:flex;flex-wrap:wrap;gap:8px}
+.prods button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:44px}
+.prods button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.sws{display:flex;flex-wrap:wrap;gap:10px}
+.sws button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sws button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.web{display:inline-block;margin-top:20px;color:var(--ink);font-weight:600}
+.qr{display:none;margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:14px;gap:14px;align-items:center}
+.qr div{flex:none;width:112px;height:112px}
+.qr div svg{width:100%;height:100%}
+.qr p{margin:0;font-size:14px;color:var(--mut)}
+.qr strong{display:block;color:var(--ink);font:600 16px Outfit,sans-serif;margin-bottom:4px}
+.steps{margin:18px 0 0;padding-left:20px;font-size:14px;color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut);margin-top:18px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:62vh auto}aside{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="lg" viewBox="0 0 100 33"><g fill="currentColor"><path d="M12.9074 32.619C9.20568 32.619 6.12092 31.3729 3.65308 28.8806C1.21772 26.3884 0 23.3059 0 19.6331C0 15.9603 1.21772 12.8778 3.65308 10.3856C6.12092 7.89335 9.20568 6.64722 12.9074 6.64722C15.2453 6.64722 17.3885 7.22113 19.3368 8.36887C21.2039 9.45069 22.667 10.8676 23.7262 12.6196C23.8337 12.7973 23.7716 13.0276 23.5932 13.1322L17.8859 16.476C17.6965 16.587 17.4545 16.5107 17.3456 16.319C16.4399 14.7244 14.928 13.9272 12.81 13.9272C11.2189 13.9272 9.90384 14.4683 8.86474 15.5504C7.82563 16.5998 7.30608 17.9607 7.30608 19.6331C7.30608 21.3056 7.82563 22.6829 8.86474 23.765C9.90384 24.8143 11.2189 25.3391 12.81 25.3391C14.9557 25.3391 16.4686 24.5437 17.3486 22.953C17.456 22.7589 17.699 22.6795 17.8901 22.79L23.5926 26.0871C23.7714 26.1904 23.8349 26.4201 23.7291 26.5985C22.6714 28.3816 21.2235 29.8146 19.3855 30.8973C17.4372 32.0451 15.2778 32.619 12.9074 32.619Z"/><path d="M42.7197 7.70439C42.7197 7.49493 42.888 7.32512 43.0956 7.32512H49.6499C49.8575 7.32512 50.0258 7.49493 50.0258 7.70439V31.5403C50.0258 31.7498 49.8575 31.9196 49.6499 31.9196H43.0956C42.888 31.9196 42.7197 31.7498 42.7197 31.5403V30.6233C42.7197 30.2724 42.2743 30.098 42.0167 30.3339C40.3611 31.8501 38.1763 32.6083 35.4623 32.6083C32.2476 32.6083 29.5038 31.3621 27.2308 28.8699C24.9578 26.3448 23.8213 23.2624 23.8213 19.6224C23.8213 15.9824 24.9578 12.9163 27.2308 10.424C29.5038 7.89903 32.2476 6.63647 35.4623 6.63647C38.1763 6.63647 40.3611 7.39463 42.0167 8.91088C42.2743 9.14677 42.7197 8.97237 42.7197 8.62144V7.70439ZM32.7347 24.0001C33.8063 25.0823 35.2025 25.6234 36.9235 25.6234C38.6445 25.6234 40.0409 25.0823 41.1124 24.0001C42.184 22.918 42.7197 21.4588 42.7197 19.6224C42.7197 17.786 42.184 16.3267 41.1124 15.2445C40.0409 14.1624 38.6445 13.6213 36.9235 13.6213C35.2025 13.6213 33.8063 14.1624 32.7347 15.2445C31.6632 16.3267 31.1274 17.786 31.1274 19.6224C31.1274 21.4588 31.6632 22.918 32.7347 24.0001Z"/><path d="M53.3148 31.919C53.1073 31.9193 52.9385 31.7494 52.9385 31.5397V0.379271C52.9385 0.169812 53.1066 0 53.314 0H59.8966C60.1041 0 60.2722 0.169812 60.2722 0.379271V31.5277C60.2722 31.7369 60.1049 31.9067 59.8974 31.907L53.3148 31.919Z"/><path d="M90.7459 6.62329C93.5382 6.62329 95.7786 7.55791 97.4671 9.42707C99.1555 11.2635 99.9997 13.7229 99.9997 16.8054V31.5271C99.9997 31.7366 99.8316 31.9064 99.6242 31.9064H93.0696C92.8621 31.9064 92.694 31.7366 92.694 31.5271V17.4449C92.694 16.1987 92.3859 15.215 91.7688 14.4935C91.1843 13.7721 90.3234 13.4114 89.1869 13.4114C87.9853 13.4114 87.0442 13.8213 86.362 14.6411C85.7124 15.4609 85.3876 16.5923 85.3876 18.0351V31.5271C85.3876 31.7366 85.2195 31.9064 85.012 31.9064H78.4574C78.25 31.9064 78.0819 31.7366 78.0819 31.5271V17.4449C78.0819 16.1987 77.7737 15.215 77.1566 14.4935C76.5721 13.7721 75.7113 13.4114 74.5748 13.4114C73.3732 13.4114 72.4321 13.8213 71.7499 14.6411C71.1002 15.4609 70.7754 16.5923 70.7754 18.0351V31.5271C70.7754 31.7366 70.6073 31.9064 70.3999 31.9064H63.8453C63.6378 31.9064 63.4697 31.7366 63.4697 31.5271V7.69121C63.4697 7.48175 63.6378 7.31194 63.8453 7.31194H70.3999C70.6073 7.31194 70.7754 7.48175 70.7754 7.69121V8.34632C70.7754 8.7194 71.2895 8.89372 71.553 8.6314C72.8947 7.29269 74.8118 6.62329 77.3028 6.62329C79.9232 6.62329 81.9426 7.5544 83.3622 9.41668C83.5235 9.62874 83.8475 9.63225 84.0149 9.42447C85.5163 7.55699 87.7597 6.62329 90.7459 6.62329Z"/></g></symbol></svg>
+<header><svg aria-label="Calm"><use href="#lg"/></svg><span>Probalo en tu casa</span></header>
+<main>
+ <div class="stage">
+  <model-viewer id="mv" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" shadow-intensity="1" shadow-softness=".8" exposure="1" camera-orbit="35deg 72deg auto" alt="Modelo 3D del producto">
+   <button slot="ar-button" class="arb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Ver en mi casa</button>
+  </model-viewer>
+  <p class="hint">Arrastrá para girarlo · pellizcá para acercar</p>
+ </div>
+ <aside>
+  <h1 id="nm"></h1>
+  <p class="kind" id="kd"></p>
+  <p class="dims" id="dm"></p>
+  <h2>Producto</h2>
+  <div class="prods" id="ps"></div>
+  <div id="cw"><h2>Color <b id="cn"></b></h2><div class="sws" id="sw"></div></div>
+  <ol class="steps">
+   <li>Tocá <b>Ver en mi casa</b> desde el celular.</li>
+   <li>Apuntá la cámara al piso y movelo despacio hasta que aparezca.</li>
+   <li>Arrastralo y giralo con dos dedos. Está en tamaño real.</li>
+  </ol>
+  <div class="qr" id="qr"><div id="qrc"></div><p><strong>Abrilo en tu celular</strong>Escaneá el código con la cámara para verlo en tu casa con el color que elegiste.</p></div>
+  <a class="web" id="wb" href="https://calmessimple.com.ar" target="_blank" rel="noopener">Ver en calmessimple.com.ar ↗</a>
+  <p class="note">Modelo 3D aproximado, hecho para esta prueba: las medidas son reales, la forma y la tela son una referencia.</p>
+ </aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<script>
+{
+const D={"sofa":{"name":"Sofá Cama 24/7","kind":"100 % sofá, 100 % cama.","url":"https://calmessimple.com.ar/producto/sofa-cama-24-7","colors":[["Terracota","#b65a36"],["Azul","#3f5d8c"],["Menta","#9ecab4"],["Perla","#dbd5cb"],["Gris","#8e9196"]],"dims":"Aprox. 2,10 × 0,96 m"},"giro":{"name":"Sillón Modular Giro","kind":"Un sillón que crece, gira y se adapta con vos.","url":"https://calmessimple.com.ar/producto/sofa-noah","colors":[["Tabaco","#7a5236"],["Gris perla","#c9c7c2"],["Crudo","#ece3d0"],["Visón","#8a7a6a"],["Azul","#33466f"]],"dims":"Aprox. 3,1 × 1,7 m (en L)"},"set":{"name":"Sommier Box Terrenal","kind":"Simple. Firme. Terrenal.","url":"https://calmessimple.com.ar/producto/sommier-terrenal","colors":[["Gris claro","#bfc1c4"],["Gris oscuro","#55585e"],["Azul","#33466f"],["Corderoy crema","#ddd1b6"],["Corderoy verde","#6e7b58"]],"dims":"Queen 1,60 × 2,00 m"},"ola":{"name":"Cama Articulada Ola","kind":"La ola perfecta para relajar tu espalda.","url":"https://calmessimple.com.ar/producto/cama-articulada-ola","colors":[],"dims":"Queen 1,60 × 2,00 m"},"original":{"name":"Colchón Original","kind":"Tecnología en espumas para un descanso reparador.","url":"https://calmessimple.com.ar/producto/colchon-calm","colors":[],"dims":"Colchón Queen 1,60 × 2,00 m sobre base"}};
+const $=s=>document.getElementById(s);
+const mv=$('mv');
+const q=new URLSearchParams(location.search);
+let pid=D[q.get('p')]?q.get('p'):'sofa';
+let ci=Math.max(0,Math.min(+q.get('c')||0,(D[pid].colors.length||1)-1));
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+function paint(){const c=D[pid].colors[ci];if(!c||!mv.model)return;for(const m of mv.model.materials)if(m.name==='tela')m.pbrMetallicRoughness.setBaseColorFactor([...hex(c[1]).map(lin),1])}
+mv.addEventListener('load',paint);
+function url(){const u=new URL(location.href);u.search='';u.searchParams.set('p',pid);if(D[pid].colors.length)u.searchParams.set('c',ci);return u.href}
+function render(){const p=D[pid];
+ $('nm').textContent=p.name;$('kd').textContent=p.kind;$('dm').textContent=p.dims;
+ $('wb').href=/^https:\/\//.test(p.url)?p.url:'https://calmessimple.com.ar';
+ $('ps').innerHTML=Object.keys(D).map(k=>`<button type="button" data-p="${k}" aria-pressed="${k===pid}">${D[k].name.replace(/[&<>"']/g,'')}</button>`).join('');
+ $('cw').hidden=!p.colors.length;
+ $('sw').innerHTML=p.colors.map((c,i)=>`<button type="button" data-c="${i}" aria-pressed="${i===ci}" aria-label="${c[0]}" title="${c[0]}" style="background:${c[1]}"></button>`).join('');
+ $('cn').textContent=p.colors[ci]?p.colors[ci][0]:'';
+ history.replaceState(null,'',url());qr()}
+function load(){mv.setAttribute('src',pid+'.glb');render()}
+$('ps').onclick=e=>{const b=e.target.closest('button');if(!b)return;pid=b.dataset.p;ci=0;load()};
+$('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;ci=+b.dataset.c;paint();render()};
+const touch=matchMedia('(pointer:coarse)').matches;
+function qr(){if(touch||!window.qrcode)return;const g=qrcode(0,'M');g.addData(url());g.make();$('qrc').innerHTML=g.createSvgTag({cellSize:4,margin:0,scalable:true});$('qr').style.display='flex'}
+load();
+}
+</script>
+</body>
+</html>
