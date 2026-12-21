@@ -50,7 +50,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 <header><svg aria-label="Calm"><use href="#lg"/></svg><span>Probalo en tu casa</span></header>
 <main>
  <div class="stage">
-  <model-viewer id="mv" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" shadow-intensity="1" shadow-softness=".8" exposure="1" camera-orbit="35deg 72deg auto" alt="Modelo 3D del producto">
+  <model-viewer id="mv" ar ar-modes="scene-viewer quick-look webxr" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" shadow-intensity="1" shadow-softness=".8" exposure="1" camera-orbit="35deg 72deg auto" alt="Modelo 3D del producto">
    <button slot="ar-button" class="arb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Ver en mi casa</button>
   </model-viewer>
   <p class="hint">Arrastrá para girarlo · pellizcá para acercar</p>
@@ -64,8 +64,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
   <div id="cw"><h2>Color <b id="cn"></b></h2><div class="sws" id="sw"></div></div>
   <ol class="steps">
    <li>Tocá <b>Ver en mi casa</b> desde el celular.</li>
-   <li>Apuntá la cámara al piso y movelo despacio hasta que aparezca.</li>
-   <li>Arrastralo y giralo con dos dedos. Está en tamaño real.</li>
+   <li>Apuntá la cámara a una parte libre del piso, lejos de la pared, y mové el celular despacio hasta que aparezca.</li>
+   <li>Después arrastralo hasta donde lo querés y giralo con dos dedos. Está en tamaño real. No detecta paredes: si lo empujás contra una, la atraviesa.</li>
   </ol>
   <div class="qr" id="qr"><div id="qrc"></div><p><strong>Abrilo en tu celular</strong>Escaneá el código con la cámara para verlo en tu casa con el color que elegiste.</p></div>
   <a class="web" id="wb" href="https://calmessimple.com.ar" target="_blank" rel="noopener">Ver en calmessimple.com.ar ↗</a>
@@ -82,10 +82,6 @@ const mv=$('mv');
 const q=new URLSearchParams(location.search);
 let pid=D[q.get('p')]?q.get('p'):'sofa';
 let ci=Math.max(0,Math.min(+q.get('c')||0,(D[pid].colors.length||1)-1));
-const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
-const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
-function paint(){const c=D[pid].colors[ci];if(!c||!mv.model)return;for(const m of mv.model.materials)if(m.name==='tela')m.pbrMetallicRoughness.setBaseColorFactor([...hex(c[1]).map(lin),1])}
-mv.addEventListener('load',paint);
 function url(){const u=new URL(location.href);u.search='';u.searchParams.set('p',pid);if(D[pid].colors.length)u.searchParams.set('c',ci);return u.href}
 function render(){const p=D[pid];
  $('nm').textContent=p.name;$('kd').textContent=p.kind;$('dm').textContent=p.dims;
@@ -95,9 +91,9 @@ function render(){const p=D[pid];
  $('sw').innerHTML=p.colors.map((c,i)=>`<button type="button" data-c="${i}" aria-pressed="${i===ci}" aria-label="${c[0]}" title="${c[0]}" style="background:${c[1]}"></button>`).join('');
  $('cn').textContent=p.colors[ci]?p.colors[ci][0]:'';
  history.replaceState(null,'',url());qr()}
-function load(){mv.setAttribute('src',pid+'.glb');render()}
+function load(){mv.setAttribute('src',pid+(D[pid].colors.length?'-'+ci:'')+'.glb');render()}
 $('ps').onclick=e=>{const b=e.target.closest('button');if(!b)return;pid=b.dataset.p;ci=0;load()};
-$('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;ci=+b.dataset.c;paint();render()};
+$('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;ci=+b.dataset.c;load()};
 const touch=matchMedia('(pointer:coarse)').matches;
 function qr(){if(touch||!window.qrcode)return;const g=qrcode(0,'M');g.addData(url());g.make();$('qrc').innerHTML=g.createSvgTag({cellSize:4,margin:0,scalable:true});$('qr').style.display='flex'}
 load();
