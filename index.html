@@ -91,7 +91,7 @@ function render(){const p=D[pid];
  $('sw').innerHTML=p.colors.map((c,i)=>`<button type="button" data-c="${i}" aria-pressed="${i===ci}" aria-label="${c[0]}" title="${c[0]}" style="background:${c[1]}"></button>`).join('');
  $('cn').textContent=p.colors[ci]?p.colors[ci][0]:'';
  history.replaceState(null,'',url());qr()}
-function load(){mv.setAttribute('src',pid+(D[pid].colors.length?'-'+ci:'')+'.glb?v=4');render()}
+function load(){mv.setAttribute('src',pid+(D[pid].colors.length?'-'+ci:'')+'.glb?v=5');render()}
 $('ps').onclick=e=>{const b=e.target.closest('button');if(!b)return;pid=b.dataset.p;ci=0;load()};
 $('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;ci=+b.dataset.c;load()};
 const touch=matchMedia('(pointer:coarse)').matches;
