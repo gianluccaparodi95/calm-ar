@@ -69,14 +69,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
   </ol>
   <div class="qr" id="qr"><div id="qrc"></div><p><strong>Abrilo en tu celular</strong>Escaneá el código con la cámara para verlo en tu casa con el color que elegiste.</p></div>
   <a class="web" id="wb" href="https://calmessimple.com.ar" target="_blank" rel="noopener">Ver en calmessimple.com.ar ↗</a>
-  <p class="note">Modelo 3D aproximado, hecho para esta prueba: las medidas son reales, la forma y la tela son una referencia.</p>
+  <p class="note">Prueba interna. Los colchones Original, Híbrido y Cumbre Dual usan los modelos 3D de Calm; en el resto las medidas son reales y la forma y la tela son una referencia.</p>
  </aside>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 <script>
 {
-const D={"sofa":{"name":"Sofá Cama 24/7","kind":"100 % sofá, 100 % cama.","url":"https://calmessimple.com.ar/producto/sofa-cama-24-7","colors":[["Terracota","#b65a36"],["Azul","#3f5d8c"],["Menta","#9ecab4"],["Perla","#dbd5cb"],["Gris","#8e9196"]],"dims":"Aprox. 2,10 × 0,96 m"},"giro":{"name":"Sillón Modular Giro","kind":"Un sillón que crece, gira y se adapta con vos.","url":"https://calmessimple.com.ar/producto/sofa-noah","colors":[["Tabaco","#7a5236"],["Gris perla","#c9c7c2"],["Crudo","#ece3d0"],["Visón","#8a7a6a"],["Azul","#33466f"]],"dims":"Aprox. 2,8 × 1,75 m (en L)"},"set":{"name":"Sommier Box Terrenal","kind":"Simple. Firme. Terrenal.","url":"https://calmessimple.com.ar/producto/sommier-terrenal","colors":[["Gris claro","#bfc1c4"],["Gris oscuro","#55585e"],["Azul","#33466f"],["Corderoy crema","#ddd1b6"],["Corderoy verde","#6e7b58"]],"dims":"Queen 1,60 × 2,00 m"},"ola":{"name":"Cama Articulada Ola","kind":"La ola perfecta para relajar tu espalda.","url":"https://calmessimple.com.ar/producto/cama-articulada-ola","colors":[],"dims":"Queen 1,60 × 2,00 m"},"original":{"name":"Colchón Original","kind":"Tecnología en espumas para un descanso reparador.","url":"https://calmessimple.com.ar/producto/colchon-calm","colors":[],"dims":"Colchón Queen 1,60 × 2,00 m sobre base"}};
+const D={"sofa":{"name":"Sofá Cama 24/7","kind":"100 % sofá, 100 % cama.","url":"https://calmessimple.com.ar/producto/sofa-cama-24-7","colors":[["Terracota","#b65a36"],["Azul","#3f5d8c"],["Menta","#9ecab4"],["Perla","#dbd5cb"],["Gris","#8e9196"]],"dims":"Aprox. 2,10 × 0,96 m"},"giro":{"name":"Sillón Modular Giro","kind":"Un sillón que crece, gira y se adapta con vos.","url":"https://calmessimple.com.ar/producto/sofa-noah","colors":[["Tabaco","#7a5236"],["Gris perla","#c9c7c2"],["Crudo","#ece3d0"],["Visón","#8a7a6a"],["Azul","#33466f"]],"dims":"Aprox. 2,8 × 1,75 m (en L)"},"set":{"name":"Sommier Box Terrenal","kind":"Simple. Firme. Terrenal.","url":"https://calmessimple.com.ar/producto/sommier-terrenal","colors":[["Gris claro","#bfc1c4"],["Gris oscuro","#55585e"],["Azul","#33466f"],["Corderoy crema","#ddd1b6"],["Corderoy verde","#6e7b58"]],"dims":"Queen 1,60 × 2,00 m"},"ola":{"name":"Cama Articulada Ola","kind":"La ola perfecta para relajar tu espalda.","url":"https://calmessimple.com.ar/producto/cama-articulada-ola","colors":[],"dims":"Queen 1,60 × 2,00 m"},"original":{"name":"Colchón Original","kind":"Tecnología en espumas para un descanso reparador.","url":"https://calmessimple.com.ar/producto/colchon-calm","colors":[],"dims":"Colchón Queen 1,60 × 2,00 m sobre base"},"hibrido":{"name":"Colchón Híbrido","kind":"La combinación perfecta entre espuma y resortes.","url":"https://calmessimple.com.ar/producto/colchon-calm-hibrido","colors":[],"dims":"Colchón Queen 1,60 × 2,00 m sobre base"},"cumbre":{"name":"Colchón Cumbre Dual","kind":"Descanso de lujo, completamente personalizado.","url":"https://calmessimple.com.ar/producto/colchon-cumbre-dual","colors":[],"dims":"Colchón Queen 1,60 × 2,00 m sobre base"}};
 const $=s=>document.getElementById(s);
 const mv=$('mv');
 const q=new URLSearchParams(location.search);
@@ -91,7 +91,7 @@ function render(){const p=D[pid];
  $('sw').innerHTML=p.colors.map((c,i)=>`<button type="button" data-c="${i}" aria-pressed="${i===ci}" aria-label="${c[0]}" title="${c[0]}" style="background:${c[1]}"></button>`).join('');
  $('cn').textContent=p.colors[ci]?p.colors[ci][0]:'';
  history.replaceState(null,'',url());qr()}
-function load(){mv.setAttribute('src',pid+(D[pid].colors.length?'-'+ci:'')+'.glb?v=3');render()}
+function load(){mv.setAttribute('src',pid+(D[pid].colors.length?'-'+ci:'')+'.glb?v=4');render()}
 $('ps').onclick=e=>{const b=e.target.closest('button');if(!b)return;pid=b.dataset.p;ci=0;load()};
 $('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;ci=+b.dataset.c;load()};
 const touch=matchMedia('(pointer:coarse)').matches;
